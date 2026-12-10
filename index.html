@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#021632">
+<meta name="description" content="نقشه‌راه Special Ops انجمن SACE؛ از DevOps و CI/CD تا کانتینر، SRE و observability، سپس MLOps ،LLMOps ،AIOps و AgentOps. در محیط آزمایشگاهی امن، با خروجی قابل نشان دادن در هر مرحله.">
+<meta property="og:title" content="Special Ops Roadmap | SACE">
+<meta property="og:description" content="سیستم را بده؛ ops را بساز. از اولین pipeline تا عملیات agentها زیر نظر انسان.">
+<meta property="og:url" content="https://shaiinarab.github.io/sace-roadmap-special-ops/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://shaiinarab.github.io/sace-roadmap-special-ops/">
+<title>Special Ops Roadmap | SACE</title>
+<style>
+:root{color-scheme:dark;--bg:#021632;--panel:#072f5b;--panel2:#0b3d72;--line:#154f6f;--text:#edf5f7;--muted:#b0c2cc;--accent:#18a5db;--gold:#a08362;--ok:#65e0c2;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#0b3d72 0,transparent 36rem),radial-gradient(ellipse at 6% 30%,#154f6f 0,transparent 30rem),var(--bg);color:var(--text);font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,system-ui,sans-serif;line-height:1.9}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.skip{position:absolute;top:-3rem;right:1rem;background:var(--accent);color:#021632;padding:8px 14px;border-radius:8px;z-index:20}.skip:focus{top:12px}
+.top{border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);padding:8px 18px;display:flex;justify-content:space-between;gap:12px}.top b{color:var(--accent);letter-spacing:.1em;direction:ltr}
+.header{position:sticky;top:0;z-index:10;background:#021632EF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;direction:ltr;letter-spacing:.08em}
+.mark{width:38px;height:38px;border:1px solid var(--accent);border-radius:11px;display:grid;place-items:center;color:var(--accent);font-size:20px}
+.brand small{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;text-align:right}
+.navlinks{display:flex;gap:20px;color:#cfdde8;font-size:12px}.navlinks a:hover{color:var(--accent)}
+.nav-cta{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--accent);font-size:12px}
+.hero{padding:74px 0 52px}.eyebrow{font:11px system-ui;letter-spacing:.18em;color:var(--accent);direction:ltr;text-align:right}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.35;margin:10px 0 16px}.hero p{color:var(--muted);max-width:780px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.pill{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 14px;font-size:12px}
+.cta{display:inline-block;background:var(--accent);color:#021632;font-weight:800;border-radius:12px;padding:12px 26px;margin-left:10px}
+.section{padding:48px 0}.section.alt{background:#041e40;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 8px}.lead{color:var(--muted);margin:0 0 28px;max-width:800px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .num{font:700 12px system-ui;color:var(--accent);letter-spacing:.2em;direction:ltr;text-align:right}
+.card h3{margin:6px 0 8px;font-size:19px}.card p{color:var(--muted);font-size:14px;margin:0}
+.card ul{color:var(--muted);font-size:13px;padding-right:18px}.card li{margin:4px 0}
+.card:hover{border-color:var(--accent)}
+.lvl{display:inline-block;font-size:11px;border-radius:999px;padding:2px 10px;margin-top:10px;border:1px solid var(--gold);color:#e8d9bf}
+code{direction:ltr;display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:12px;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--line);padding:10px 14px;text-align:right}th{background:var(--panel2);color:var(--accent)}td{color:var(--muted)}
+.kv{font:700 12px system-ui;direction:ltr;text-align:right;color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+@media(max-width:640px){.navlinks{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+<div class="top"><span>SACE · Special Operations</span><b>sace-roadmap-special-ops</b></div>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#top"><span class="mark">⚙</span><span>OPS<small>عملیات و زیرساخت هوشمند</small></span></a>
+<nav class="navlinks"><a href="#roadmap">مسیر یادگیری</a><a href="#flow">جریان سیستم</a><a href="#projects">پروژه‌ها</a><a href="#rules">قانون‌های کار</a><a href="#sources">منابع</a></nav>
+<a class="nav-cta" href="https://github.com/Shaiinarab/sace-roadmap-special-ops">GitHub</a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<p class="eyebrow">SPECIAL OPS · DEVOPS → AGENTOPS</p>
+<h1>سیستم را بده؛<br>ops را بساز.</h1>
+<p>این نقشه‌راه یک زنجیره کامل است: از همان pipeline که کد را تست و منتشر می‌کند، تا کانتینر و observability، تا وقتی مدل‌ها و agentها هم مثل بقیه سیستم نیاز به انتشار، پایش، هزینه و کنترل دارند. هر مرحله یک artifact قابل نشان دادن دارد. همه چیز اول در lab؛ هیچ secret واقعی، هیچ deploy روی حسابت بدون تأیید.</p>
+<div class="pills"><span class="pill">DevOps &amp; CI/CD</span><span class="pill">Containers</span><span class="pill">SRE &amp; Observability</span><span class="pill">MLOps</span><span class="pill">LLMOps</span><span class="pill">AIOps</span><span class="pill">AgentOps</span></div>
+<a class="cta" href="#roadmap">ورود به مسیر</a>
+<a class="nav-cta" href="https://shaiinarab.github.io/sace-hub/">بازگشت به هاب SACE</a>
+</div></section>
+
+<section class="section" id="roadmap"><div class="wrap">
+<h2>مسیر یادگیری — هفت مرحله و یک پایانی</h2>
+<p class="lead">ترتیب مهم است: بدون Git و pipeline، هیچ ops دیگری معنا ندارد؛ بدون observability، هیچ مدل یا agentی را نمی‌شود امن اجرا کرد. برچسب هر مرحله می‌گوید از کجا واردش شوی.</p>
+<div class="grid">
+
+<article class="card"><p class="num">STAGE 00</p><h3>زمین بازی و Git</h3>
+<p>repo، branch، commit معنادار، و اولین automation کوچک. قبل از هر ابزار، عادت درست ساختن.</p>
+<ul><li>شرح کوتاه: یک repo تمیز با README کاری</li><li>خروجی: اولین commit + pull request قابل مرور</li></ul>
+<span class="lvl">مبتدی · نقطه ورود</span></article>
+
+<article class="card"><p class="num">STAGE 01</p><h3>CI/CD و DevOps</h3>
+<p>GitHub Actions، تست خودکار، build قابل تکرار، و انتشار به یک مقصد آزمایشی؛ با rollback نوشته‌شده.</p>
+<ul><li>شرح کوتاه: pipeline که روی push اجرا و نتیجه را گزارش می‌کند</li><li>خروجی: سایت استاتیک با deploy خودکار + صفحه status</li></ul>
+<span class="lvl">مبتدی تا میانی</span></article>
+
+<article class="card"><p class="num">STAGE 02</p><h3>کانتینر و محیط اجرا</h3>
+<p>Docker، image لایه‌ای، شبکه کانتینرها، و این‌که «روی ماشین من کار می‌کرد» یک باگ است نه جواب.</p>
+<ul><li>شرح کوتاه: اجرای یک سرویس کوچک داخل کانتینر</li><li>خروجی: docker-compose با healthcheck و لاگ مرتب</li></ul>
+<span class="lvl">میانی</span></article>
+
+<article class="card"><p class="num">STAGE 03</p><h3>SRE و Observability</h3>
+<p>متریک، لاگ، trace؛ SLO ساده؛ alertی که آدم بیدار شدن داشته باشد نه هر دقیقه. این مرحله SAE هم هست: عملیات سایت و reliability.</p>
+<ul><li>شرح کوتاه: داشبوردی که latency و error را نشان می‌دهد</li><li>خروجی: یک runbook یک‌صفحه‌ای برای incident فرضی</li></ul>
+<span class="lvl">میانی تا پیشرفته</span></article>
+
+<article class="card"><p class="num">STAGE 04</p><h3>MLOps</h3>
+<p>نسخه‌بندی داده و مدل، خط لوله آموزش خودکار، ثبت model کارت، و retrain کنترل‌شده؛ نه آموزش دستی هر بار از اول.</p>
+<ul><li>شرح کوتاه: آموزش یک مدل کوچک با pipeline قابل تکرار</li><li>خروجی: مدل ثبت‌شده + گزارش drift روی داده جدید</li></ul>
+<span class="lvl">پیشرفته</span></article>
+
+<article class="card"><p class="num">STAGE 05</p><h3>LLMOps</h3>
+<p>پرامپت نسخه‌بندی‌شده، eval خودکار، هزینه و latency هر درخواست، و guardrail قبل از خروجی.</p>
+<ul><li>شرح کوتاه: یک endpoint کوچک با prompt قالب‌دار و eval</li><li>خروجی: جدول eval + سقف هزینه روزانه در lab</li></ul>
+<span class="lvl">پیشرفته</span></article>
+
+<article class="card"><p class="num">STAGE 06</p><h3>AIOps و AgentOps</h3>
+<p>پایش خودکار anomaly، و مهم‌تر از آن: agent زیر نظر انسان. trace هر قدم، تأیید قبل از action برگشت‌ناپذیر، و kill switch.</p>
+<ul><li>شرح کوتاه: agentای که فقط کارهای برگشت‌پذیر انجام می‌دهد</li><li>خروجی: trace کامل اجرا + فهرست actionهای ممنوع</li></ul>
+<span class="lvl">پیشرفته</span></article>
+
+<article class="card"><p class="num">STAGE 99</p><h3>پروژه پایانی: خط لوله کامل</h3>
+<p>یک سرویس کوچک که از commit تا استقرار، پایش، مدل یا agent کناری و گزارش incident را خودش نشان می‌دهد.</p>
+<ul><li>شرح کوتاه: demo زنده در lab با rollback واقعی</li><li>خروجی: repo عمومی + گزارش یک incident فرضی و حلش</li></ul>
+<span class="lvl">پیشرفته · خروجی نهایی</span></article>
+
+</div></div></section>
+
+<section class="section alt" id="flow"><div class="wrap">
+<h2>جریان سیستم — از commit تا عملیات</h2>
+<p class="lead">نقشه یک نگاه: هر مرحله ورودی مرحله بعد است. اگر یکی را جا بیندازی، جای خالی‌اش در production پیداست.</p>
+<svg viewBox="0 0 1060 150" width="100%" role="img" aria-label="جریان هفت مرحله‌ای Special Ops از Git تا AgentOps" style="max-width:1060px;height:auto">
+<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#18a5db"/></marker></defs>
+<g font-family="system-ui" font-size="15" fill="#edf5f7" text-anchor="middle">
+<rect x="10" y="45" width="120" height="52" rx="12" fill="#072f5b" stroke="#18a5db"/><text x="70" y="77">Git</text>
+<rect x="160" y="45" width="120" height="52" rx="12" fill="#072f5b" stroke="#18a5db"/><text x="220" y="77">CI/CD</text>
+<rect x="310" y="45" width="120" height="52" rx="12" fill="#072f5b" stroke="#18a5db"/><text x="370" y="77">Containers</text>
+<rect x="460" y="45" width="120" height="52" rx="12" fill="#072f5b" stroke="#18a5db"/><text x="520" y="77">SRE</text>
+<rect x="610" y="45" width="120" height="52" rx="12" fill="#072f5b" stroke="#a08362"/><text x="670" y="77">MLOps</text>
+<rect x="760" y="45" width="120" height="52" rx="12" fill="#072f5b" stroke="#a08362"/><text x="820" y="77">LLMOps</text>
+<rect x="910" y="45" width="130" height="52" rx="12" fill="#0b3d72" stroke="#65e0c2"/><text x="975" y="77">AgentOps</text>
+</g>
+<g stroke="#18a5db" stroke-width="2" fill="none">
+<path d="M130,71 L155,71" marker-end="url(#ah)"/><path d="M280,71 L305,71" marker-end="url(#ah)"/><path d="M430,71 L455,71" marker-end="url(#ah)"/><path d="M580,71 L605,71" marker-end="url(#ah)"/><path d="M730,71 L755,71" marker-end="url(#ah)"/><path d="M880,71 L905,71" marker-end="url(#ah)"/>
+</g>
+<text x="530" y="130" text-anchor="middle" fill="#b0c2cc" font-size="13" font-family="system-ui">observe · evaluate · rollback — at every stage</text>
+</svg>
+<div class="grid" style="margin-top:20px">
+<article class="card"><p class="kv">DEVOPS</p><h3>ساختن و رساندن</h3><p>کد از repo تا محیط اجرا؛ تست قبل از merge، انتشار قابل برگشت.</p></article>
+<article class="card"><p class="kv">SRE / SAE</p><h3>زنده نگه داشتن</h3><p>observability، SLO، alert درست و runbook؛ یعنی همان reliability که بالا نگهش می‌دارد.</p></article>
+<article class="card"><p class="kv">AIOPS · AGENTOPS</p><h3>عملیات هوشمند، کنترل انسان</h3><p>مدل و agent زیر همان انضباط: نسخه، eval، trace و تأیید انسانی قبل از action حساس.</p></article>
+</div>
+</div></section>
+
+<section class="section" id="projects"><div class="wrap">
+<h2>پروژه‌های عملی</h2>
+<p class="lead">هر پروژه خروجی‌اش یک صفحه status یا یک گزارش است که بتوانی نشانش بدهی، نه اسکرین‌شات یک ترمینال.</p>
+<div class="grid">
+<article class="card"><p class="num">P1</p><h3>Pipeline روزمره</h3><p>repo کوچکی با تست، build و deploy خودکار به مقصد آزمایشی؛ هر push یک صفحه نتیجه.</p><span class="lvl">مبتدی تا میانی</span></article>
+<article class="card"><p class="num">P2</p><h3>داشبورد پایش</h3><p>یک سرویس lab با متریک و لاگ ساخت‌یافته، داشبورد latency/error و یک alert آزمایشی.</p><span class="lvl">میانی</span></article>
+<article class="card"><p class="num">P3</p><h3>مدل زیر خط لوله</h3><p>آموزش خودکار یک مدل کوچک با ثبت داده و مدل و گزارش drift؛ بدون لمس دستی هر بار.</p><span class="lvl">پیشرفته</span></article>
+<article class="card"><p class="num">P4</p><h3>agent زیر نظر</h3><p>agentای که trace کامل می‌گذارد، فقط کار برگشت‌پذیر انجام می‌دهد و قبل از هر action حساس منتظر تأیید می‌ماند.</p><span class="lvl">پیشرفته</span></article>
+</div>
+</div></section>
+
+<section class="section" id="rules"><div class="wrap">
+<h2>قانون‌های کار</h2>
+<p class="lead">ops جایی است که اشتباه کوچک، اثر بزرگ دارد. این قانون‌ها ستون مسیرند.</p>
+<table>
+<tr><th>قانون</th><th>معنا</th></tr>
+<tr><td>lab اول، همیشه</td><td>هر pipeline و هر deploy اول روی محیط آزمایشی disposable؛ محیط واقعی فقط با برنامه بازگشت نوشته‌شده.</td></tr>
+<tr><td>هیچ secret واقعی</td><td>کلیدها در repo نمی‌آیند؛ برای تمرین از مقدار نمونه و متغیر محیطی محلی استفاده کن.</td></tr>
+<tr><td>rollback قبل از deploy</td><td>اگر راه برگشت را نمی‌دانی، release نکرده‌ای؛ فقط چیزی را جابه‌جا کرده‌ای.</td></tr>
+<tr><td>انسان در حلقه</td><td>agent و automation روی action برگشت‌ناپذیر بدون تأیید اجرا نمی‌شوند؛ trace کامل نگه دار.</td></tr>
+<tr><td>هزینه را ببین</td><td>هر درخواست مدل و هر job یک هزینه دارد؛ سقف lab را از روز اول فعال کن.</td></tr>
+</table>
+</div></section>
+
+<section class="section alt" id="sources"><div class="wrap">
+<h2>منابع منتخب</h2>
+<p class="lead">طبق قانون خودمان: منبع معتبر، نه کپی. مجوز هر منبع را جداگانه رعایت کن.</p>
+<table>
+<tr><th>منبع</th><th>برای چه</th></tr>
+<tr><td><a href="https://docs.github.com/en/actions">GitHub Actions Docs</a></td><td>اولین pipeline و انتشار خودکار</td></tr>
+<tr><td><a href="https://docs.docker.com/get-started/">Docker Get Started</a></td><td>کانتینر از صفر</td></tr>
+<tr><td><a href="https://sre.google/sre-book/table-of-contents/">Google SRE Book</a></td><td>SLO، alert و runbook</td></tr>
+<tr><td><a href="https://prometheus.io/docs/introduction/overview/">Prometheus Docs</a></td><td>متریک و پایش سرویس</td></tr>
+</table>
+</div></section>
+</main>
+
+<footer><div class="wrap">SACE · <a href="https://shaiinarab.github.io/sace-hub/">هاب SACE</a> · <a href="https://github.com/Shaiinarab/sace-roadmap-special-ops">مخزن در GitHub</a> · خواهرها: <a href="https://shaiinarab.github.io/sace-roadmap-linux/">Linux</a> · <a href="https://shaiinarab.github.io/sace-roadmap-windows/">Windows</a> · <a href="https://shaiinarab.github.io/sace-roadmap-networking/">Networking</a></div></footer>
+</body>
+</html>
