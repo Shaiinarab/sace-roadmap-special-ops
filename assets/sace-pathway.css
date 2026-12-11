@@ -68,3 +68,17 @@
   .sace-opt{font-size:13.5px;padding:10px 12px}
 }
 @media(prefers-reduced-motion:reduce){.sace-link:hover,.sace-reqs li:hover{transform:none}}
+
+/* v3 — a11y: touch targets, skip link, mobile nav */
+.skip{position:absolute;top:-3rem;right:1rem;z-index:60;background:var(--accent,#7fd1ff);color:#04101a;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none}
+.skip:focus{top:12px}
+@media (max-width:900px){
+  .navlinks{gap:10px}
+  .navlinks a,.nav-cta,.brand{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
+}
+@media (max-width:760px){
+  .navlinks{display:none!important}
+  .nav-cta{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+  .brand{min-height:44px}
+  .sace-bar a{min-height:44px}
+}
