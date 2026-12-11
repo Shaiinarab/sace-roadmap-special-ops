@@ -82,3 +82,7 @@
   .brand{min-height:44px}
   .sace-bar a{min-height:44px}
 }
+
+/* v3b — ecosystem link rows also get touch-sized targets */
+.ecosystem a,.ecosystem-links a,.ecosystem-grid a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:900px){.ecosystem a,.ecosystem-links a,.ecosystem-grid a{min-height:44px;padding:6px 4px}}
