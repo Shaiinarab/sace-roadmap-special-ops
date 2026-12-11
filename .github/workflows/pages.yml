@@ -27,8 +27,12 @@ jobs:
           test -s index.html
           mkdir -p _site
           cp index.html _site/index.html
+          if [ -d assets ]; then cp -r assets _site/assets; fi
+          if [ -f README.md ]; then cp README.md _site/README.md; fi
           touch _site/.nojekyll
           test -s _site/index.html
+          # assets/ carries the shared pathway CSS + diagnostic engine
+          if [ -d assets ]; then test -s _site/assets/sace-pathway.css; test -s _site/assets/sace-diag.js; fi
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
