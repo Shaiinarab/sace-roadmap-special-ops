@@ -86,3 +86,8 @@
 /* v3b — ecosystem link rows also get touch-sized targets */
 .ecosystem a,.ecosystem-links a,.ecosystem-grid a{min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:900px){.ecosystem a,.ecosystem-links a,.ecosystem-grid a{min-height:44px;padding:6px 4px}}
+
+/* v3c — bare <nav> rows (older pages) get touch height without changing layout */
+@media (max-width:900px){
+  nav a,.topbar a,.hero-cta a,.text-link,.top-link{padding-top:12px;padding-bottom:12px}
+}
