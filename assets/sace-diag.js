@@ -34,9 +34,9 @@
     html += '<button type="button" class="sace-opt' + (answers[key] === -1 ? ' sel' : '') + '" data-k="' + key + '" data-v="-1">نمی‌دانم — رد شو</button></div></div>' +
       '<div class="sace-nav">' +
       '<button type="button" class="sace-btn" id="sace-next" ' + (answers[key] === undefined ? 'disabled' : '') + '>' +
-      (idx === total - 1 ? 'دیدن نتیجهٔ من' : 'سؤال بعد') + '</button>' +
-      (idx > 0 ? '<button type="button" class="sace-btn ghost" id="sace-prev">سؤال قبل</button>' : '') +
-      '<span class="sace-count">مرحله: ' + s.title + ' — برای هر مرحله باید همه سؤال‌هایش درست باشد تا «مسلط» شمرده شوی.</span></div>';
+      (idx === total - 1 ? 'دیدن نتیجه من' : 'سوال بعد') + '</button>' +
+      (idx > 0 ? '<button type="button" class="sace-btn ghost" id="sace-prev">سوال قبل</button>' : '') +
+      '<span class="sace-count">مرحله: ' + s.title + ' — برای هر مرحله باید همه سوال‌هایش درست باشد تا «مسلط» شمرده شوی.</span></div>';
     root.innerHTML = html;
     root.querySelectorAll('.sace-opt').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -65,16 +65,16 @@
     if (place === -1) place = per.length; // all mastered
     var gaps = per.filter(function (p) { return !p.ok; });
     var verdict, detail;
-    if (place === 0) { verdict = 'در نقطهٔ شروع هستی — و این بهترین جای شروع است.'; detail = 'از مرحلهٔ صفر شروع کن؛ پایین این صفحه کارت شروع مسیر هست. هیچ میان‌بری لازم نیست: هر مرحله روی قبلی سوار می‌شود.'; }
-    else if (place >= per.length - 1) { verdict = 'در آخرین ایستگاه مسیر هستی.'; detail = 'تقریباً همهٔ مراحل را بلدی؛ روی پروژهٔ پایانی و یک شاخهٔ تخصصی تمرکز کن، نه روی شروع دوباره.'; }
-    else { verdict = 'جایگاه تو: مرحلهٔ «' + per[place].s.title + '» — درست وسط مسیر.'; detail = 'مراحل قبل را مسلطی. این‌جا گیر کرده‌ای روی مفهومی مشخص (پایین)، و بقیهٔ مسیر روی همین مفهوم سوار می‌شود.'; }
-    if (place === per.length) { verdict = 'همهٔ مراحل را مسلطی — وقتش پروژهٔ پایانی است.'; detail = 'آزمون تشخیصی مسیر را کامل پاس کردی. حالا خروجی واقعی بساز و در کارگاه‌های مرتبط ارائه بده.'; }
-    var stuck = gaps.length ? ('<p><b>گیر اصلی تو:</b> ' + gaps[0].s.title + ' — مفهوم «' + (gaps[0].miss || gaps[0].s.title) + '». اول همین را رفع کن، بعد برگرد سراغ سؤال‌ها.</p>') : '';
+    if (place === 0) { verdict = 'در نقطه شروع هستی — و این بهترین جای شروع است.'; detail = 'از مرحله صفر شروع کن؛ پایین این صفحه کارت شروع مسیر هست. هیچ میان‌بری لازم نیست: هر مرحله روی قبلی سوار می‌شود.'; }
+    else if (place >= per.length - 1) { verdict = 'در آخرین ایستگاه مسیر هستی.'; detail = 'تقریبا همه مراحل را بلدی؛ روی پروژه پایانی و یک شاخه تخصصی تمرکز کن، نه روی شروع دوباره.'; }
+    else { verdict = 'جایگاه تو: مرحله «' + per[place].s.title + '» — درست وسط مسیر.'; detail = 'مراحل قبل را مسلطی. این‌جا گیر کرده‌ای روی مفهومی مشخص (پایین)، و بقیه مسیر روی همین مفهوم سوار می‌شود.'; }
+    if (place === per.length) { verdict = 'همه مراحل را مسلطی — وقتش پروژه پایانی است.'; detail = 'آزمون تشخیصی مسیر را کامل پاس کردی. حالا خروجی واقعی بساز و در کارگاه‌های مرتبط ارایه بده.'; }
+    var stuck = gaps.length ? ('<p><b>گیر اصلی تو:</b> ' + gaps[0].s.title + ' — مفهوم «' + (gaps[0].miss || gaps[0].s.title) + '». اول همین را رفع کن، بعد برگرد سراغ سوال‌ها.</p>') : '';
     var gapList = gaps.length > 1 ? '<p><b>حفره‌های پیش‌نیاز</b> (مراحل بلدنشده پیش از جایگاهت): ' + gaps.slice(1).map(function (g) { return g.s.title; }).join('، ') + ' — ترتیب یادگیری را از همین‌ها بچین.</p>' : '';
     var rows = per.map(function (p) {
       return '<li><span>' + p.s.num + ' · ' + p.s.title + '</span><span class="' + (p.ok ? 'ok' : 'gap') + '">' + (p.ok ? '✓ مسلط (' + fa(p.right) + '/' + fa(p.tot) + ')' : '✗ نیاز به کار (' + fa(p.right) + '/' + fa(p.tot) + ') — مفهوم: ' + (p.miss || '—')) + '</span></li>';
     }).join('');
-    root.innerHTML = '<p class="sace-eyebrow">SACE DIAGNOSTIC · RESULT</p><h2>نتیجهٔ تشخیص جایگاهی</h2>' +
+    root.innerHTML = '<p class="sace-eyebrow">SACE DIAGNOSTIC · RESULT</p><h2>نتیجه تشخیص جایگاهی</h2>' +
       '<div class="sace-result"><h3 class="verdict">' + verdict + '</h3><p>' + detail + '</p>' + stuck + gapList +
       '<ul class="sace-stages">' + rows + '</ul>' +
       (cfg.nextLinks ? '<div class="sace-links">' + cfg.nextLinks.map(function (l) { return '<a class="sace-link" href="' + l.href + '"><b>' + l.t + '</b><span>' + l.d + '</span></a>'; }).join('') + '</div>' : '') +

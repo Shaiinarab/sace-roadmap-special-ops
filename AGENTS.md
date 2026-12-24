@@ -10,7 +10,7 @@ verified: 2026-12-11
 
 # Special Ops Roadmap | SACE — agent instructions
 
-Repo `sace-roadmap-special-ops` (folder `roadmaps/special-ops-roadmap/`, independent git clone — the Uni
+Repo `sace-roadmap-special-ops` (folder `association/roadmaps/special-ops-roadmap/`, independent git clone — the Uni
 workspace is not one repo, so there is no workspace-level undo here).
 
 ## Read first (pointers, do not rediscover)

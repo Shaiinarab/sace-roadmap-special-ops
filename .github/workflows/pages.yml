@@ -27,6 +27,7 @@ jobs:
           test -s index.html
           mkdir -p _site
           cp *.html _site/
+          cp llms.txt _site/llms.txt
           if [ -d assets ]; then cp -r assets _site/assets; fi
           if [ -f README.md ]; then cp README.md _site/README.md; fi
           touch _site/.nojekyll
