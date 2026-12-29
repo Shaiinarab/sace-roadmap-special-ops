@@ -1,85 +1,306 @@
-/* SACE pathway diagnostic engine (shared, config-driven).
-   window.SACE_DIAG = {title, intro, stages:[{num,title,qs:[{q,opts,a,concept}]}]}
-   Scoring: a stage is mastered when ALL its questions are correct.
-   Placement = first unmastered stage. Gaps = unmastered stages at/before
-   placement (prerequisite holes) + concept of the first missed question
-   in the placement stage ("stuck on X"). No storage, no network. */
+// @ts-check
+/* Shared SACE diagnostic engine.
+ * This is a short orientation self-check, not a standardized assessment.
+ * Text is rendered with textContent/createElement; external links must be HTTPS.
+ */
 (function () {
-  var cfg = window.SACE_DIAG;
-  var root = document.getElementById('sace-diag');
-  if (!cfg || !root) return;
-  var stages = cfg.stages;
-  var total = stages.reduce(function (n, s) { return n + s.qs.length; }, 0);
-  var idx = 0, answers = {}, done = false;
-  var fa = function (n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); };
+  const cfg = window.SACE_DIAG;
+  const root = document.getElementById("sace-diag");
+  if (!cfg || !root || !Array.isArray(cfg.stages) || cfg.stages.length === 0) return;
 
-  function flat() {
-    var out = [];
-    stages.forEach(function (s, si) { s.qs.forEach(function (q) { out.push({ s: si, q: q }); }); });
-    return out;
+  const config = cfg;
+  const container = root;
+
+  /** @type {Record<string, number>} */
+  const answers = {};
+  /** @type {Array<{stageIndex: number, question: SaceQuestion}>} */
+  const items = [];
+  config.stages.forEach(function (stage, stageIndex) {
+    stage.qs.forEach(function (question) {
+      items.push({ stageIndex: stageIndex, question: question });
+    });
+  });
+
+  let index = 0;
+  let finished = false;
+
+  /** @param {number | string} value */
+  function fa(value) {
+    return String(value).replace(/\d/g, function (digit) {
+      return "۰۱۲۳۴۵۶۷۸۹"[Number(digit)];
+    });
   }
-  var items = flat();
+
+  /**
+   * @param {keyof HTMLElementTagNameMap} tag
+   * @param {string} className
+   * @param {string} value
+   */
+  function textElement(tag, className, value) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = value;
+    return element;
+  }
+
+  /**
+   * @param {string} label
+   * @param {string} className
+   * @param {() => void} onClick
+   * @param {boolean} [disabled]
+   */
+  function makeButton(label, className, onClick, disabled) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className;
+    button.textContent = label;
+    button.disabled = Boolean(disabled);
+    button.addEventListener("click", onClick);
+    return button;
+  }
+
+  /** @param {string} raw @returns {string | null} */
+  function safeHref(raw) {
+    if (typeof raw !== "string" || raw.trim() === "") return null;
+    try {
+      const url = new URL(raw, window.location.href);
+      const sameOrigin = url.origin === window.location.origin;
+      if (url.username || url.password) return null;
+      if (url.protocol !== "https:" && !sameOrigin) return null;
+      if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
 
   function render() {
-    if (done) return report();
-    var it = items[idx], s = stages[it.s], q = it.q, key = 'q' + idx;
-    var pct = Math.round((idx / total) * 100);
-    var html = '<p class="sace-eyebrow">SACE DIAGNOSTIC · ' + fa(idx + 1) + ' / ' + fa(total) + '</p>' +
-      '<h2>' + cfg.title + '</h2><p class="sace-sub">' + cfg.intro + '</p>' +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="sace-q"><p class="stage">STAGE ' + s.num + ' · ' + s.title + '</p><h3>' + q.q + '</h3><div class="sace-opts">';
-    q.opts.forEach(function (o, oi) {
-      html += '<button type="button" class="sace-opt' + (answers[key] === oi ? ' sel' : '') + '" data-k="' + key + '" data-v="' + oi + '">' + o + '</button>';
-    });
-    html += '<button type="button" class="sace-opt' + (answers[key] === -1 ? ' sel' : '') + '" data-k="' + key + '" data-v="-1">نمی‌دانم — رد شو</button></div></div>' +
-      '<div class="sace-nav">' +
-      '<button type="button" class="sace-btn" id="sace-next" ' + (answers[key] === undefined ? 'disabled' : '') + '>' +
-      (idx === total - 1 ? 'دیدن نتیجه من' : 'سوال بعد') + '</button>' +
-      (idx > 0 ? '<button type="button" class="sace-btn ghost" id="sace-prev">سوال قبل</button>' : '') +
-      '<span class="sace-count">مرحله: ' + s.title + ' — برای هر مرحله باید همه سوال‌هایش درست باشد تا «مسلط» شمرده شوی.</span></div>';
-    root.innerHTML = html;
-    root.querySelectorAll('.sace-opt').forEach(function (b) {
-      b.addEventListener('click', function () {
-        answers[b.dataset.k] = +b.dataset.v;
-        root.querySelectorAll('.sace-opt').forEach(function (x) { x.classList.toggle('sel', x === b); });
-        document.getElementById('sace-next').disabled = false;
+    if (finished) {
+      renderResult();
+      return;
+    }
+
+    const item = items[index];
+    if (!item) {
+      finished = true;
+      renderResult();
+      return;
+    }
+
+    const stage = config.stages[item.stageIndex];
+    if (!stage) {
+      finished = true;
+      renderResult();
+      return;
+    }
+    const question = item.question;
+    const key = "q" + index;
+    const currentAnswer = answers[key];
+    const percent = Math.round((index / items.length) * 100);
+
+    container.replaceChildren();
+
+    const eyebrow = textElement("p", "sace-eyebrow", "SACE SELF-CHECK · " + fa(index + 1) + " / " + fa(items.length));
+    const heading = textElement("h2", "", config.title);
+    heading.tabIndex = -1;
+    const intro = textElement("p", "sace-sub", config.intro);
+
+    const progress = document.createElement("div");
+    progress.className = "bar";
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-label", "پیشرفت خودارزیابی");
+    progress.setAttribute("aria-valuemin", "0");
+    progress.setAttribute("aria-valuemax", "100");
+    progress.setAttribute("aria-valuenow", String(percent));
+    const progressFill = document.createElement("i");
+    progressFill.style.width = percent + "%";
+    progress.append(progressFill);
+
+    const questionCard = document.createElement("div");
+    questionCard.className = "sace-q";
+    questionCard.append(
+      textElement("p", "stage", "STAGE " + stage.num + " · " + stage.title),
+      textElement("h3", "", question.q)
+    );
+
+    const options = document.createElement("div");
+    options.className = "sace-opts";
+    options.setAttribute("role", "group");
+    options.setAttribute("aria-label", "گزینه‌های پاسخ");
+
+    const next = makeButton(index === items.length - 1 ? "دیدن پیشنهاد شروع" : "سوال بعد", "sace-btn", function () {
+      if (answers[key] === undefined) return;
+      if (index === items.length - 1) {
+        finished = true;
+        renderResult();
+      } else {
+        index += 1;
+        render();
+      }
+    }, currentAnswer === undefined);
+
+    /**
+     * @param {number} value
+     * @param {HTMLButtonElement} selectedButton
+     */
+    function selectAnswer(value, selectedButton) {
+      answers[key] = value;
+      Array.from(options.querySelectorAll("button")).forEach(function (candidate) {
+        const selected = candidate === selectedButton;
+        candidate.classList.toggle("sel", selected);
+        candidate.setAttribute("aria-pressed", String(selected));
       });
+      next.disabled = false;
+    }
+
+    question.opts.forEach(function (option, optionIndex) {
+      const selected = currentAnswer === optionIndex;
+      const button = makeButton(option, "sace-opt" + (selected ? " sel" : ""), function () {
+        selectAnswer(optionIndex, button);
+      });
+      button.setAttribute("aria-pressed", String(selected));
+      options.append(button);
     });
-    var nx = document.getElementById('sace-next');
-    if (nx) nx.addEventListener('click', function () { if (idx === total - 1) { done = true; report(); } else { idx++; render(); } });
-    var pv = document.getElementById('sace-prev');
-    if (pv) pv.addEventListener('click', function () { idx--; render(); });
+
+    const skipSelected = currentAnswer === -1;
+    const skip = makeButton("نمی‌دانم — رد شو", "sace-opt" + (skipSelected ? " sel" : ""), function () {
+      selectAnswer(-1, skip);
+    });
+    skip.setAttribute("aria-pressed", String(skipSelected));
+    options.append(skip);
+    questionCard.append(options);
+
+    const nav = document.createElement("div");
+    nav.className = "sace-nav";
+    nav.append(next);
+    if (index > 0) {
+      nav.append(makeButton("سوال قبل", "sace-btn ghost", function () {
+        index -= 1;
+        render();
+      }));
+    }
+    nav.append(textElement("span", "sace-count",
+      "سوال " + fa(index + 1) + " از " + fa(items.length) + "؛ نتیجه فقط نقطه شروع پیشنهادی است، نه سنجش رسمی تسلط."
+    ));
+
+    container.append(eyebrow, heading, intro, progress, questionCard, nav);
+    heading.focus({ preventScroll: true });
   }
 
-  function report() {
-    var per = stages.map(function (s, si) {
-      var right = 0, tot = s.qs.length, firstMiss = null;
-      s.qs.forEach(function (q, qi) {
-        var pos = items.findIndex(function (x) { return x.s === si; }) + qi;
-        if (answers['q' + pos] === q.a) right++;
-        else if (!firstMiss) firstMiss = q.concept;
+  function renderResult() {
+    /** @type {Array<{stage: SaceStage, right: number, total: number, passedAllItems: boolean, firstMiss: string | null}>} */
+    const perStage = [];
+    let itemOffset = 0;
+
+    config.stages.forEach(function (stage) {
+      let right = 0;
+      /** @type {string | null} */
+      let firstMiss = null;
+      stage.qs.forEach(function (question) {
+        if (answers["q" + itemOffset] === question.a) {
+          right += 1;
+        } else if (firstMiss === null) {
+          firstMiss = question.concept || question.q;
+        }
+        itemOffset += 1;
       });
-      return { s: s, right: right, tot: tot, ok: right === tot, miss: firstMiss };
+      perStage.push({
+        stage: stage,
+        right: right,
+        total: stage.qs.length,
+        passedAllItems: right === stage.qs.length,
+        firstMiss: firstMiss
+      });
     });
-    var place = per.findIndex(function (p) { return !p.ok; });
-    if (place === -1) place = per.length; // all mastered
-    var gaps = per.filter(function (p) { return !p.ok; });
-    var verdict, detail;
-    if (place === 0) { verdict = 'در نقطه شروع هستی — و این بهترین جای شروع است.'; detail = 'از مرحله صفر شروع کن؛ پایین این صفحه کارت شروع مسیر هست. هیچ میان‌بری لازم نیست: هر مرحله روی قبلی سوار می‌شود.'; }
-    else if (place >= per.length - 1) { verdict = 'در آخرین ایستگاه مسیر هستی.'; detail = 'تقریبا همه مراحل را بلدی؛ روی پروژه پایانی و یک شاخه تخصصی تمرکز کن، نه روی شروع دوباره.'; }
-    else { verdict = 'جایگاه تو: مرحله «' + per[place].s.title + '» — درست وسط مسیر.'; detail = 'مراحل قبل را مسلطی. این‌جا گیر کرده‌ای روی مفهومی مشخص (پایین)، و بقیه مسیر روی همین مفهوم سوار می‌شود.'; }
-    if (place === per.length) { verdict = 'همه مراحل را مسلطی — وقتش پروژه پایانی است.'; detail = 'آزمون تشخیصی مسیر را کامل پاس کردی. حالا خروجی واقعی بساز و در کارگاه‌های مرتبط ارایه بده.'; }
-    var stuck = gaps.length ? ('<p><b>گیر اصلی تو:</b> ' + gaps[0].s.title + ' — مفهوم «' + (gaps[0].miss || gaps[0].s.title) + '». اول همین را رفع کن، بعد برگرد سراغ سوال‌ها.</p>') : '';
-    var gapList = gaps.length > 1 ? '<p><b>حفره‌های پیش‌نیاز</b> (مراحل بلدنشده پیش از جایگاهت): ' + gaps.slice(1).map(function (g) { return g.s.title; }).join('، ') + ' — ترتیب یادگیری را از همین‌ها بچین.</p>' : '';
-    var rows = per.map(function (p) {
-      return '<li><span>' + p.s.num + ' · ' + p.s.title + '</span><span class="' + (p.ok ? 'ok' : 'gap') + '">' + (p.ok ? '✓ مسلط (' + fa(p.right) + '/' + fa(p.tot) + ')' : '✗ نیاز به کار (' + fa(p.right) + '/' + fa(p.tot) + ') — مفهوم: ' + (p.miss || '—')) + '</span></li>';
-    }).join('');
-    root.innerHTML = '<p class="sace-eyebrow">SACE DIAGNOSTIC · RESULT</p><h2>نتیجه تشخیص جایگاهی</h2>' +
-      '<div class="sace-result"><h3 class="verdict">' + verdict + '</h3><p>' + detail + '</p>' + stuck + gapList +
-      '<ul class="sace-stages">' + rows + '</ul>' +
-      (cfg.nextLinks ? '<div class="sace-links">' + cfg.nextLinks.map(function (l) { return '<a class="sace-link" href="' + l.href + '"><b>' + l.t + '</b><span>' + l.d + '</span></a>'; }).join('') + '</div>' : '') +
-      '<div class="sace-nav"><button type="button" class="sace-btn ghost" id="sace-restart">آزمون دوباره</button></div></div>';
-    document.getElementById('sace-restart').addEventListener('click', function () { idx = 0; answers = {}; done = false; render(); root.scrollIntoView({ behavior: 'smooth' }); });
+
+    const firstUnpassed = perStage.findIndex(function (result) {
+      return !result.passedAllItems;
+    });
+    const allCorrect = firstUnpassed === -1;
+    const missedStages = perStage.filter(function (result) {
+      return !result.passedAllItems;
+    });
+
+    let verdict;
+    let detail;
+    if (allCorrect) {
+      verdict = "به همه پرسش‌های این خودارزیابی کوتاه پاسخ درست دادی.";
+      detail = "این نتیجه گواهی تسلط یا ارزیابی استاندارد نیست. قدم بعدی، ساخت یک پروژه واقعی و ثبت ارزیابی آن است.";
+    } else {
+      const suggested = perStage[firstUnpassed];
+      verdict = "نقطه شروع پیشنهادی: مرحله " + suggested.stage.num + " — " + suggested.stage.title;
+      detail = "این پیشنهاد بر اساس چند پرسش کوتاه است، نه آزمون استاندارد یا تخمین قطعی توانایی. اگر تجربه قبلی داری، می‌توانی با مرور منابع و خروجی واقعی خودت نقطه شروع را بازبینی کنی.";
+    }
+
+    container.replaceChildren();
+    const eyebrow = textElement("p", "sace-eyebrow", "SACE SELF-CHECK · RESULT");
+    const heading = textElement("h2", "", "پیشنهاد نقطه شروع");
+    heading.tabIndex = -1;
+
+    const resultCard = document.createElement("div");
+    resultCard.className = "sace-result";
+    resultCard.append(
+      textElement("h3", "verdict", verdict),
+      textElement("p", "", detail)
+    );
+
+    if (missedStages.length > 0) {
+      const first = missedStages[0];
+      resultCard.append(textElement("p", "", "موضوع پیشنهادی برای مرور: " + first.stage.title + " — " + (first.firstMiss || "مفاهیم این مرحله")));
+    }
+
+    const otherMisses = missedStages.slice(1);
+    if (otherMisses.length > 0) {
+      resultCard.append(textElement("p", "", "مرحله‌های دیگری که در این خودارزیابی نیاز به مرور داشتند: " +
+        otherMisses.map(function (result) { return result.stage.title; }).join("، ")));
+    }
+
+    const stageList = document.createElement("ul");
+    stageList.className = "sace-stages";
+    perStage.forEach(function (result) {
+      const row = document.createElement("li");
+      const label = textElement("span", "", result.stage.num + " · " + result.stage.title);
+      const status = textElement(
+        "span",
+        result.passedAllItems ? "ok" : "gap",
+        (result.passedAllItems ? "✓ پاسخ درست " : "برای مرور ") +
+          fa(result.right) + "/" + fa(result.total) +
+          (result.passedAllItems ? "" : " — " + (result.firstMiss || "مرور مفاهیم"))
+      );
+      row.append(label, status);
+      stageList.append(row);
+    });
+    resultCard.append(stageList);
+
+    const links = document.createElement("div");
+    links.className = "sace-links";
+    (config.nextLinks || []).forEach(function (link) {
+      const href = safeHref(link.href);
+      if (!href) return;
+      const anchor = document.createElement("a");
+      anchor.className = "sace-link";
+      anchor.href = href;
+      anchor.rel = "noopener noreferrer";
+      anchor.append(
+        textElement("b", "", link.t),
+        textElement("span", "", link.d)
+      );
+      links.append(anchor);
+    });
+    if (links.childElementCount > 0) resultCard.append(links);
+
+    const nav = document.createElement("div");
+    nav.className = "sace-nav";
+    nav.append(makeButton("شروع دوباره", "sace-btn ghost", function () {
+      index = 0;
+      finished = false;
+      Object.keys(answers).forEach(function (key) { delete answers[key]; });
+      render();
+    }));
+    resultCard.append(nav);
+    container.append(eyebrow, heading, resultCard);
+    heading.focus({ preventScroll: true });
   }
+
   render();
 })();

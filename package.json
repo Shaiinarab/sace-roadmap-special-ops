@@ -1,0 +1,15 @@
+{
+  "name": "sace-roadmap-special-ops",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && node scripts/check-diagnostic.mjs"
+  },
+  "devDependencies": {
+    "typescript": "7.1.2"
+  }
+}
