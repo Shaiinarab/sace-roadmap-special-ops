@@ -44,7 +44,10 @@ footer a{color:var(--accent)}
 @media(max-width:640px){.navlinks{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/sace-pathway.css"></head>
+<link rel="stylesheet" href="./assets/fonts.css"><link rel="stylesheet" href="./assets/sace-pathway.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/topic.css">
+</head>
 <body>
 <a class="skip" href="#main">پرش به محتوای اصلی</a>
 <div class="top"><span>SACE · Special Operations</span><b>sace-roadmap-special-ops</b></div>
@@ -57,12 +60,15 @@ footer a{color:var(--accent)}
 <nav class="sace-bar" aria-label="ناوبری مسیر"><a href="#start-here"><span class="n">01</span>شروع</a><a href="#roadmap"><span class="n">02</span>نقشه</a><a href="#sace-diag"><span class="n">03</span>خودارزیابی کوتاه</a><a href="#next-steps"><span class="n">04</span>ادامه</a><a href="#sources"><span class="n">05</span>منابع</a><a href="stages.html"><span class="n">06</span>مراحل</a></nav>
 <main id="main">
 <section class="hero" id="top"><div class="wrap">
+<div class="rp-copy">
 <p class="eyebrow">SPECIAL OPS · DEVOPS → AGENTOPS</p>
 <h1>سیستم را بده؛<br>ops را بساز.</h1>
 <p>این نقشه‌راه یک زنجیره کامل است: از همان pipeline که کد را تست و منتشر می‌کند، تا کانتینر و observability، تا وقتی مدل‌ها و agentها هم مثل بقیه سیستم نیاز به انتشار، پایش، هزینه و کنترل دارند. هر مرحله یک artifact قابل نشان دادن دارد. همه چیز اول در lab؛ هیچ secret واقعی، هیچ deploy روی حسابت بدون تایید.</p>
 <div class="pills"><span class="pill">DevOps &amp; CI/CD</span><span class="pill">Containers</span><span class="pill">SRE &amp; Observability</span><span class="pill">MLOps</span><span class="pill">LLMOps</span><span class="pill">AIOps</span><span class="pill">AgentOps</span></div>
 <a class="cta" href="#roadmap">ورود به مسیر</a>
 <a class="nav-cta" href="https://shaiinarab.github.io/sace-hub/">بازگشت به هاب SACE</a>
+</div>
+<div class="rp-art" aria-hidden="true"><img src="./assets/hero.svg" alt="" width="560" height="420" loading="eager"></div>
 </div></section><section class="sace-start" id="start-here"><p class="sace-eyebrow">SACE START HERE</p><h2>قبل از شروع «Special Ops» — این‌ها را چک کن</h2><p class="sace-sub">این کارت نقطه شروع صادقانه مسیر است: اگر پیش‌نیازها را داری شروع کن، اگر نداری همین‌جا مسیر جایگزین را می‌بینی. بعد از آن هم یک آزمون تشخیصی پایین صفحه هست که نقطه شروع پیشنهادی را نشان می‌دهد.</p><ul class="sace-reqs"><li><b>آشنایی با خط فرمان</b><span>دستورهای پایه شل (cd، ls) را بلد باشی؛ بقیه این‌جا ساخته می‌شود.</span></li><li><b>یک حساب GitHub</b><span>برای مخزن و کار تیمی؛ رایگان است.</span></li><li><b>لپ‌تاپ معمولی</b><span>Docker و ابزارها روی بیشتر لپ‌تاپ‌ها کار می‌کنند (گاهی با WSL2).</span></li><li><b>صبر برای DevOps</b><span>این مسیر «ساختن و رساندن» است؛ عجله یعنی خط لوله خراب.</span></li></ul><div class="sace-meta"><span class="sace-tag">شروع: مبتدی تا میانی</span><span class="sace-tag">۷ مرحله + پایانی</span><span class="sace-tag">تمرکز: CI/CD، کانتینر، SRE</span><span class="sace-tag">کاملا عملی و پروژه‌محور</span></div></section>
 
 <section class="section" id="roadmap"><div class="wrap">
